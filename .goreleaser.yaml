@@ -5,7 +5,7 @@ project_name: vpcd
 
 before:
   hooks:
-    - sh -c 'mkdir -p dist/completions && go run ./cmd/vpcd completion bash > dist/completions/vpcd.bash && go run ./cmd/vpcd completion zsh > dist/completions/_vpcd && go run ./cmd/vpcd completion fish > dist/completions/vpcd.fish'
+    - sh -c 'mkdir -p .completions && go run ./cmd/vpcd completion bash > .completions/vpcd.bash && go run ./cmd/vpcd completion zsh > .completions/_vpcd && go run ./cmd/vpcd completion fish > .completions/vpcd.fish'
 
 builds:
   - id: vpcd
@@ -28,7 +28,7 @@ archives:
     files:
       - LICENSE
       - README.md
-      - src: dist/completions/*
+      - src: .completions/*
         dst: completions
         strip_parent: true
     name_template: >-
@@ -65,11 +65,11 @@ nfpms:
       - src: LICENSE
         dst: /usr/share/doc/vpcd/LICENSE
         type: license
-      - src: dist/completions/vpcd.bash
+      - src: .completions/vpcd.bash
         dst: /usr/share/bash-completion/completions/vpcd
-      - src: dist/completions/_vpcd
+      - src: .completions/_vpcd
         dst: /usr/share/zsh/vendor-completions/_vpcd
-      - src: dist/completions/vpcd.fish
+      - src: .completions/vpcd.fish
         dst: /usr/share/fish/vendor_completions.d/vpcd.fish
   - <<: *package
     id: rpm
