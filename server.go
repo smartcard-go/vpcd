@@ -123,7 +123,7 @@ func ServeConn(ctx context.Context, conn net.Conn, card Card, opts ...Option) er
 			if ctxErr := ctx.Err(); ctxErr != nil {
 				return ctxErr
 			}
-			if errors.Is(err, io.EOF) {
+			if errors.Is(err, io.EOF) || errors.Is(err, io.ErrClosedPipe) {
 				return nil
 			}
 			return err
