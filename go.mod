@@ -3,10 +3,10 @@ module github.com/smartcard-go/vpcd
 go 1.27
 
 require (
-	github.com/smartcard-go/clikit v0.0.0-20261211150526-2fe0b5214e8c
+	github.com/smartcard-go/clikit v0.0.0-20261214100715-a43ac227bb85
 	github.com/smartcard-go/iso7816 v0.0.4-0.20261210092442-802049ceaf3f
-	github.com/smartcard-go/pcsc v0.0.3-0.20261210092439-16830a802d00
-	github.com/smartcard-go/piv v0.0.7-0.20261210151125-c6044ce14066
+	github.com/smartcard-go/pcsc v0.0.3-0.20261208004627-f2a386742fac
+	github.com/smartcard-go/piv v0.0.7-0.20261210020206-0f6d222eab3c
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
 )
@@ -25,7 +25,6 @@ require (
 	github.com/spf13/pflag v1.0.10 // indirect
 	github.com/subosito/gotenv v1.6.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.4 // indirect
-	golang.org/x/crypto v0.61.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
 )
