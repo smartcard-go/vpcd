@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+project_name: vpcd
+
+before:
+  hooks:
+    - sh -c 'mkdir -p dist/completions && go run ./cmd/vpcd completion bash > dist/completions/vpcd.bash && go run ./cmd/vpcd completion zsh > dist/completions/_vpcd && go run ./cmd/vpcd completion fish > dist/completions/vpcd.fish'
+
+builds:
+  - id: vpcd
+    main: ./cmd/vpcd
+    binary: vpcd
+    ldflags:
+      - -s -w
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - arm64
+      - amd64
+
+archives:
+  - formats: [tar.gz]
+    files:
+      - LICENSE
+      - README.md
+      - src: dist/completions/*
+        dst: completions
+        strip_parent: true
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+      {{- if .Arm }}v{{ .Arm }}{{ end }}
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+nfpms:
+  - &package
+    id: deb
+    ids: [vpcd]
+    package_name: vpcd
+    file_name_template: "{{ .PackageName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}{{ if .Arm }}v{{ .Arm }}{{ end }}"
+    maintainer: Christopher Lillthors <2980023+christopherL91@users.noreply.github.com>
+    vendor: smartcard-go
+    homepage: https://github.com/smartcard-go/vpcd
+    description: |-
+      Virtual smart card (vsmartcard/ifd-vpcd) mTLS bridge and PC/SC relay.
+
+      vpcd exposes a local PC/SC smartcard over mTLS with optional PIV APDU
+      policy filtering to remote servers running ifd-vpcd.
+    license: MIT
+    section: utils
+    formats: [deb]
+    dependencies: [libpcsclite1]
+    recommends: [pcscd]
+    contents:
+      - src: LICENSE
+        dst: /usr/share/doc/vpcd/LICENSE
+        type: license
+      - src: dist/completions/vpcd.bash
+        dst: /usr/share/bash-completion/completions/vpcd
+      - src: dist/completions/_vpcd
+        dst: /usr/share/zsh/vendor-completions/_vpcd
+      - src: dist/completions/vpcd.fish
+        dst: /usr/share/fish/vendor_completions.d/vpcd.fish
+  - <<: *package
+    id: rpm
+    formats: [rpm]
+    dependencies: [pcsc-lite-libs]
+    recommends: [pcsc-lite]
+
+changelog:
+  use: github-native
+
+release:
+  github:
+    owner: smartcard-go
+    name: vpcd
+  footer: >-
+
+    ---
+
+    Released by [GoReleaser](https://github.com/goreleaser/goreleaser).
