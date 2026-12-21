@@ -3,7 +3,7 @@ module github.com/smartcard-go/vpcd
 go 1.27.5
 
 require (
-	github.com/smartcard-go/clikit v0.1.0
+	github.com/smartcard-go/clikit v0.1.2
 	github.com/smartcard-go/iso7816 v0.1.0
 	github.com/smartcard-go/pcsc v0.1.0
 	github.com/smartcard-go/piv v0.1.0
